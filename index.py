@@ -36,19 +36,8 @@ def make_show(expr):
 
 def make_program(statements):
     return {"type": "program", "statements": statements}
-
 def lex(text):
-
-
-
-
-
-
     pos = 0
-
-
-
-
     n = len(text)
     tokens = []
     keywords = {"show"}
@@ -71,7 +60,6 @@ def lex(text):
             start = pos
             while peek().isalnum() or peek() == "_":
                 advance()
-            advance()
             word = text[start:pos]
             if word in keywords:
                 tokens.append(make_token(word.upper()))
@@ -83,27 +71,15 @@ def lex(text):
             start = pos
             dot = False
             while peek().isdigit() or (peek() == "." and not dot):
-
-
-
-
-
-                
                 if peek() == ".":
-
-
-
-
-
                     dot = True
-                    advance()
-                    num = text[start:pos]
-
+                advance()
+            num = text[start:pos]
             val = float(num) if "." in num else int(num)
             tokens.append(make_token("NUMBER", val))
             continue
 
-        if text[pos:pos+2] in ("==", "!=", "<=", ">="):
+        if text[pos:pos+2] in ("==","!=",">=","<="):
             tokens.append(make_token(text[pos:pos+2]))
             pos += 2
             continue
@@ -122,7 +98,6 @@ def lex(text):
 
     tokens.append(make_token("EOF"))
     return tokens
-
 
 
 
@@ -333,6 +308,8 @@ def expr_to_py(node):
     return "None"
 
 def stmt_to_py(node, out):
+
+
     t = node["type"]
     if t == "assign":
         out.append(f"{valid_ident(node['name'])} = {expr_to_py(node['expr'])}")
@@ -342,6 +319,8 @@ def stmt_to_py(node, out):
         out.append(expr_to_py(node))
 
 def convert(ast):
+
+
     out = []
     for st in ast["statements"]:
         stmt_to_py(st, out)
