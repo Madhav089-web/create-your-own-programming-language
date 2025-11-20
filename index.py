@@ -2,18 +2,33 @@ import sys, re
 from dataclasses import dataclass
 
 def make_token(kind, val=None):
+
+
+
     return {"kind": kind, "val": val}
 
 def make_number(value):
+
+
+
     return {"type": "number", "value": value}
 
 def make_var(name):
+
+
+
     return {"type": "var", "name": name}
 
 def make_bin(left, op, right):
+
+
+
     return {"type": "binop", "op": op, "left": left, "right": right}
 
 def make_assign(name, expr):
+
+
+
     return {"type": "assign", "name": name, "expr": expr}
 
 def make_show(expr):
@@ -22,13 +37,18 @@ def make_show(expr):
 def make_program(statements):
     return {"type": "program", "statements": statements}
 
-
-# ----------------------------
-#            LEXER
-# ----------------------------
-
 def lex(text):
+
+
+
+
+
+
     pos = 0
+
+
+
+
     n = len(text)
     tokens = []
     keywords = {"show"}
@@ -63,11 +83,22 @@ def lex(text):
             start = pos
             dot = False
             while peek().isdigit() or (peek() == "." and not dot):
+
+
+
+
+
+                
                 if peek() == ".":
+
+
+
+
+
                     dot = True
-                advance()
-            advance()
-            num = text[start:pos]
+                    advance()
+                    num = text[start:pos]
+
             val = float(num) if "." in num else int(num)
             tokens.append(make_token("NUMBER", val))
             continue
